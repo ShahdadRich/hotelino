@@ -27,7 +27,7 @@ class _MainBottomNavState extends State<MainBottomNav> {
     return [
       const Homepage(),
       const FavoritePage(),
-      const BookingPage(),
+      BookingPage(),
       const ProfilePage(),
     ];
   }
@@ -125,6 +125,9 @@ class _MainBottomNavState extends State<MainBottomNav> {
       controller: _controller,
       items: _bottomItem(),
       onItemSelected: (index) {
+        if (index != 2) {
+          BookingPage.bookingPageKey.currentState?.resetForm();
+        }
         unfocusKeyboard(context);
       },
       hideNavigationBarWhenKeyboardAppears: true,
