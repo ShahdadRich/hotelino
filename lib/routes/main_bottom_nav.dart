@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hotelino/core/constans/constans.dart';
+import 'package:hotelino/core/utils/unfocus_keyboard.dart';
 import 'package:hotelino/features/booking/presentation/booking_page.dart';
 import 'package:hotelino/features/favorite/presentation/favorite_page.dart';
 import 'package:hotelino/features/home/presentation/home_page.dart';
@@ -123,6 +124,9 @@ class _MainBottomNavState extends State<MainBottomNav> {
       screens: _builderNav(),
       controller: _controller,
       items: _bottomItem(),
+      onItemSelected: (index) {
+        unfocusKeyboard(context);
+      },
       hideNavigationBarWhenKeyboardAppears: true,
       handleAndroidBackButtonPress: true,
       backgroundColor: Theme.of(context).colorScheme.surface,
