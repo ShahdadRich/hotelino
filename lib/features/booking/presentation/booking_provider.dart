@@ -1,10 +1,10 @@
 import 'package:flutter/widgets.dart';
-import 'package:hotelino/features/booking/data/booking_data.dart';
+import 'package:hotelino/features/booking/data/models/booking_model.dart';
 import 'package:persian_datetime_picker/persian_datetime_picker.dart';
 
 class BookingProvider with ChangeNotifier {
-  final BookingData _booking = BookingData();
-  BookingData get booking => _booking;
+  final BookingModel _booking = BookingModel();
+  BookingModel get booking => _booking;
 
   void setFullName(String value) {
     _booking.fullName = value;
