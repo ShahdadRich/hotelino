@@ -3,6 +3,7 @@ import 'package:hotelino/features/booking/presentation/booking_provider.dart';
 import 'package:hotelino/features/booking/presentation/widgets/booking_form_field.dart';
 import 'package:hotelino/features/booking/presentation/widgets/date_picker_field.dart';
 import 'package:hotelino/features/booking/presentation/widgets/number_text_field.dart';
+import 'package:hotelino/features/booking/presentation/widgets/terms_widget.dart';
 import 'package:provider/provider.dart';
 
 class BookingPage extends StatefulWidget {
@@ -117,7 +118,7 @@ class BookingPageState extends State<BookingPage> {
                         }
                       },
                     ),
-                    const SizedBox(width: 8),
+                    const SizedBox(height: 8),
                     NumberFormField(
                       initialValue: bookingProvider.booking.phoneNumber,
                       validator: (value) {
@@ -132,6 +133,8 @@ class BookingPageState extends State<BookingPage> {
                         }
                       },
                     ),
+                    const SizedBox(height: 8),
+                    TermsWidget(),
                   ],
                 ),
               );
