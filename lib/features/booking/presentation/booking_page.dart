@@ -20,6 +20,7 @@ class BookingPageState extends State<BookingPage> {
   void resetForm() {
     Future.delayed(const Duration(milliseconds: 100), () {
       _formKey.currentState?.reset();
+      TermsWidget.termskey.currentState?.resretCheckBox();
       setState(() {});
     });
   }

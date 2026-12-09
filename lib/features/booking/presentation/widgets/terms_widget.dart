@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
 class TermsWidget extends StatefulWidget {
-  const TermsWidget({super.key});
+  static final GlobalKey<_TermsWidgetState> termskey =
+      GlobalKey<_TermsWidgetState>();
+  TermsWidget({Key? key}) : super(key: termskey);
 
   @override
   State<TermsWidget> createState() => _TermsWidgetState();
@@ -9,6 +11,12 @@ class TermsWidget extends StatefulWidget {
 
 class _TermsWidgetState extends State<TermsWidget> {
   bool isChecked = false;
+  resretCheckBox() {
+    setState(() {
+      isChecked = false;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Row(
@@ -44,8 +52,9 @@ class _TermsWidgetState extends State<TermsWidget> {
               isChecked = value ?? false;
             });
           },
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(2)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
           activeColor: Theme.of(context).colorScheme.primary,
+          visualDensity: const VisualDensity(horizontal: -4),
         ),
       ],
     );
